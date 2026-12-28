@@ -1,0 +1,24 @@
+[package]
+name = "gitlab-web-app"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+# "unstable" is required for several webviews in one window; 2.13.1 has the Linux positioning fix.
+tauri = { version = "2.13.1", features = ["unstable"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+url = "2"
+nucleo-matcher = "0.3.1"
+chrono = "0.4.46"
+rusqlite = { version = "0.44.0", features = ["bundled"] }
+ureq = { version = "3", features = ["json", "platform-verifier"] }
+keyring = { version = "3", default-features = false, features = ["apple-native", "async-secret-service", "tokio", "crypto-rust"] }
+
+[lib]
+name = "gitlab_web_app"

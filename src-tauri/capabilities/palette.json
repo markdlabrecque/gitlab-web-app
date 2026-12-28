@@ -1,0 +1,16 @@
+{
+  "identifier": "palette",
+  "description": "Only the local palette may talk to the app. The GitLab webview gets nothing.",
+  "webviews": ["palette"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "allow-search",
+    "allow-open-item",
+    "allow-hide-palette",
+    "allow-get-status",
+    "allow-get-settings",
+    "allow-save-settings",
+    "allow-resync"
+  ]
+}
