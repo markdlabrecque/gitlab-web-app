@@ -251,7 +251,12 @@ fn setup(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
     app.manage(window_state);
 
     let handle = app.handle().clone();
-    let downloads = app.path().download_dir()?;
+    // Linux only has a downloads folder setting if xdg-user-dirs has written one.
+    let downloads = match app.path().download_dir() {
+        Ok(folder) => folder,
+        Err(_) => app.path().home_dir()?.join("Downloads"),
+    };
+    std::fs::create_dir_all(&downloads)?;
     let start = match gitlab {
         Some(url) => url,
         None => "about:blank".parse()?,
